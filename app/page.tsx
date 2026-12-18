@@ -1,69 +1,113 @@
-import Image from "next/image";
+
+const features = [
+  {
+    emoji: "🌻",
+    title: "Grow your garden",
+    description: "Every completed habit helps your little garden bloom!",
+    color: "bg-yellow-100",
+  },
+  {
+    emoji: "🔥",
+    title: "Keep your streak",
+    description: "Build consistency and watch your daily streak grow.",
+    color: "bg-pink-100",
+  },
+  {
+    emoji: "🏆",
+    title: "Earn rewards",
+    description: "Collect XP, earn coins and unlock cute decorations.",
+    color: "bg-purple-100",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen overflow-hidden bg-[#fff9ed] text-[#493c53]">
+      <nav className="flex items-center justify-between px-6 py-5 md:px-16">
+        <h1 className="text-3xl font-black text-[#527b55]">
+          🌱 GrowDay
+        </h1>
+        <div className="flex items-center gap-3">
+          <a href="/login" className="rounded-xl px-5 py-3 font-bold hover:bg-white">
+            Login
+          </a>
+          <a href="/signup" className="rounded-xl bg-[#628c63] px-5 py-3 font-bold text-white shadow-md hover:bg-[#4f7651]">
+            Sign Up
+          </a>
+        </div>
+      </nav>
+
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <span className="inline-block rounded-full bg-[#e8f2d9] px-5 py-2 text-sm font-bold text-[#527b55]">
+            ✨ YOUR LITTLE WORLD OF PROGRESS
+          </span>
+
+          <h2 className="mt-7 text-5xl font-black leading-tight md:text-6xl">
+            Small habits.
+            <span className="block text-[#79a66d]">Big blooms!</span>
+          </h2>
+
+          <p className="mt-6 max-w-lg text-lg leading-8 text-[#81758a]">
+            Turn your everyday goals into a fun little adventure.
+            Complete habits, grow plants, collect rewards and build
+            your dream garden!
+          </p>
+
+          <a href="/signup" className="mt-8 inline-block rounded-2xl bg-[#f39a73] px-8 py-4 font-black text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#e9825c]">
+            Start Growing 🌱
+          </a>
+
+          <p className="mt-5 text-sm text-[#9b8da0]">
+            🌼 One day at a time, one flower at a time.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="relative rounded-[2.5rem] border-4 border-white bg-[#dff0d5] p-8 shadow-xl">
+          <div className="absolute right-8 top-5 text-3xl">☁️</div>
+          <div className="absolute left-8 top-12 text-2xl">🦋</div>
+
+          <div className="py-10 text-center">
+            <p className="font-bold text-[#527b55]">MY LITTLE GARDEN</p>
+            <div className="mt-8 text-7xl">🌳</div>
+            <div className="mt-2 text-5xl">🌷 🌻 🌼 🌷</div>
+            <div className="mt-3 rounded-2xl bg-[#a8cf91] p-4 text-sm font-bold text-[#426b43]">
+              Your garden is growing! ✨
+            </div>
+          </div>
+
+          <div className="flex justify-between rounded-2xl bg-white/80 p-4 text-sm font-bold">
+            <span>⭐ Level 1</span>
+            <span>🪙 50 coins</span>
+            <span>🔥 3 days</span>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <h2 className="mb-3 text-center text-3xl font-black">
+          Your habits, your adventure! 🎮
+        </h2>
+        <p className="mb-10 text-center text-[#8b7e91]">
+          Make every little achievement count.
+        </p>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {features.map((feature) => (
+            <div key={feature.title} className={`${feature.color} rounded-3xl p-7 shadow-sm transition hover:-translate-y-2`}>
+              <div className="text-5xl">{feature.emoji}</div>
+              <h3 className="mt-5 text-xl font-black">{feature.title}</h3>
+              <p className="mt-3 leading-7 text-[#756a7b]">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="bg-[#e8f1df] py-7 text-center font-semibold text-[#668367]">
+        Made with 💚 and little steps | GrowDay 🌱
+      </footer>
+    </main>
   );
 }

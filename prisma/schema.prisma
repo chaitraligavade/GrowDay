@@ -1,0 +1,62 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  password     String
+  createdAt    DateTime      @default(now())
+  habits       Habit[]
+  garden       Garden?
+  achievements Achievement[]
+}
+
+model Habit {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?
+  emoji       String     @default("🌱")
+  xpReward    Int        @default(20)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  userId      Int
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs        HabitLog[]
+}
+
+model HabitLog {
+  id          Int      @id @default(autoincrement())
+  date        DateTime @default(now())
+  completed   Boolean  @default(true)
+  habitId     Int
+  habit       Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+}
+
+model Garden {
+  id        Int      @id @default(autoincrement())
+  xp        Int      @default(0)
+  coins     Int      @default(0)
+  level     Int      @default(1)
+  userId    Int      @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Achievement {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  emoji       String   @default("🏆")
+  unlockedAt  DateTime @default(now())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

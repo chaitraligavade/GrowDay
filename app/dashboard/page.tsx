@@ -1,0 +1,18 @@
+export const instant = false;
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import DashboardClient from "./dashboard-client";
+
+export default async function Dashboard() {
+  const session = await auth();
+
+  if (!session?.user) {
+    redirect("/login");
+  }
+
+  return (
+    <DashboardClient
+      name={session.user.name || "Gardener"}
+    />
+  );
+}
