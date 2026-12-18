@@ -1,36 +1,232 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌱 GrowDay – Grow Your Habits. Grow Your Garden!
 
-## Getting Started
+**GrowDay** is a gamified habit-tracking web application designed to make building positive habits more engaging, motivating and fun.
 
-First, run the development server:
+Instead of simply tracking daily habits, GrowDay turns everyday progress into a rewarding experience. Users earn XP, collect coins, maintain streaks, unlock achievements and monitor their personal growth through an interactive dashboard.
+
+The idea is simple: **Every small habit you complete helps you grow!** 🌻
+
+---
+
+## ✨ Features
+
+### 🔐 User Authentication
+- User registration and secure login.
+- Password hashing using bcrypt.
+- Protected dashboard routes.
+- Session management using Auth.js.
+
+### 🌱 Habit Management
+- Create new daily habits.
+- Edit existing habits.
+- Delete habits.
+- Customize habit names, emojis and XP rewards.
+- Mark habits as completed or incomplete.
+
+### ⭐ Gamification System
+- Earn XP by completing habits.
+- Collect coins as rewards.
+- Progress through different levels.
+- Track daily and longest streaks.
+- Stay motivated through achievement rewards.
+
+### 📅 Habit History
+- View previous habit completion records.
+- Navigate through a calendar.
+- Track consistency and daily progress.
+
+### 🏆 Achievements
+- Unlock achievements through milestones.
+- Track completed challenges.
+- View locked and unlocked rewards.
+
+### 📊 Analytics Dashboard
+- Monitor weekly activity.
+- Track total habit completions.
+- View consistency statistics.
+- Identify your most consistent habit.
+- Monitor XP, coins and level progression.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Full-stack React framework |
+| React.js | User interface |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling and responsive UI |
+| Next.js API Routes | Backend API development |
+| PostgreSQL | Relational database |
+| Prisma ORM | Database management |
+| Auth.js (NextAuth.js) | Authentication |
+| bcryptjs | Password hashing |
+
+---
+
+## 📂 Project Structure
+
+```text
+GrowDay/
+│
+├── app/
+│   ├── api/
+│   │   ├── auth/
+│   │   ├── register/
+│   │   ├── habits/
+│   │   ├── achievements/
+│   │   └── analytics/
+│   │
+│   ├── dashboard/
+│   │   ├── achievements/
+│   │   ├── analytics/
+│   │   └── history/
+│   │
+│   ├── login/
+│   ├── signup/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
+│
+├── lib/
+│   └── prisma.ts
+│
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+│
+├── auth.ts
+├── .env.example
+├── package.json
+└── README.md
+```
+
+---
+
+## ⚙️ Getting Started
+
+Follow these steps to run GrowDay locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/chaitraligavade/GrowDay.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd GrowDay
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root.
+
+Use `.env.example` as a reference and configure:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/growday_db"
+AUTH_SECRET="your-generated-secret"
+```
+
+Replace the placeholders with your own PostgreSQL credentials and a securely generated Auth.js secret.
+
+**Never commit your actual `.env` file or expose database credentials.**
+
+### 5. Set up the database
+
+- Install PostgreSQL.
+- Create a database named `growday_db`.
+- Configure the `DATABASE_URL` in your `.env` file.
+
+Run the Prisma migration command:
+
+```bash
+npx prisma migrate dev
+```
+
+Generate the Prisma Client if required:
+
+```bash
+npx prisma generate
+```
+
+### 6. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser and visit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🏗️ Production Build
 
-To learn more about Next.js, take a look at the following resources:
+To create an optimized production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To start the production server:
 
-## Deploy on Vercel
+```bash
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Future Enhancements
+
+The following features are planned for future versions:
+
+- Interactive Garden Evolution 🌻
+- Virtual Garden Pet 🐾
+- Garden Shop 🛍️
+- Daily Challenges and Special Rewards
+- Smart Habit Reminders
+- More Customization Options
+
+---
+
+## 🎯 Project Objective
+
+GrowDay was developed to explore full-stack web development while creating a more engaging approach to personal productivity and habit formation.
+
+This project provided practical experience in:
+
+- Full-stack application development.
+- REST API development.
+- Database design and integration.
+- User authentication and authorization.
+- State management and interactive UI development.
+- Gamification and progress tracking.
+
+---
+
+## 👩‍💻 Developer
+
+**Chaitrali Gavade**
+
+GitHub: [@chaitraligavade](https://github.com/chaitraligavade)
+
+Project Repository: [GrowDay](https://github.com/chaitraligavade/GrowDay)
+
+---
+
+🌱 **A little progress every day can lead to something beautiful.**
+
+**Grow your habits. Grow your garden!** 🌻
